@@ -24,7 +24,14 @@ export default defineConfig({
   clearScreen: false,
   assetsInclude: ['**/*.wasm', '**/*.json', '**/*.tmLanguage.json'],
   publicDir: 'public',
+<<<<<<< HEAD
   plugins: [nlsPlugin(), quietMissingSourceMaps()],
+=======
+  plugins: [nlsPlugin()],
+  esbuild: {
+    target: 'safari15',
+  },
+>>>>>>> 2fd7f04b (Improve Safari compatibility and build configuration)
   server: {
     port: 1420,
     strictPort: true,
@@ -39,7 +46,11 @@ export default defineConfig({
     },
   },
   build: {
+<<<<<<< HEAD
     target: ['es2022', 'chrome100', 'safari15'],
+=======
+    target: ['es2021', 'chrome100', 'safari15'],
+>>>>>>> 2fd7f04b (Improve Safari compatibility and build configuration)
     minify: 'esbuild',
     sourcemap: false,
     cssCodeSplit: true,
@@ -109,8 +120,25 @@ export default defineConfig({
     },
   },
   optimizeDeps: {
-    include: ['vscode-textmate', 'vscode-oniguruma'],
+    include: [
+      'vscode-textmate',
+      'vscode-oniguruma',
+      '@xterm/xterm',
+      '@xterm/addon-canvas',
+      '@xterm/addon-clipboard',
+      '@xterm/addon-fit',
+      '@xterm/addon-image',
+      '@xterm/addon-ligatures',
+      '@xterm/addon-progress',
+      '@xterm/addon-search',
+      '@xterm/addon-serialize',
+      '@xterm/addon-unicode11',
+      '@xterm/addon-webgl',
+    ],
     exclude: ['@tauri-apps/api'],
+    esbuildOptions: {
+      target: 'es2021',
+    },
   },
   worker: {
     format: 'es',

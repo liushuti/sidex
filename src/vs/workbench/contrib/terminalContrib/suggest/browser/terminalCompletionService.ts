@@ -368,6 +368,7 @@ export class TerminalCompletionService extends Disposable implements ITerminalCo
 
 		// Determine if we're completing the command (first word) vs an argument
 		// We're in command position if there are no unescaped spaces before cursor
+<<<<<<< HEAD
 		const _splitOnUnescapedSpace = (s: string): string[] =>
 			s.split(' ').reduce<string[]>((acc, part, i) => {
 				if (i === 0) {
@@ -383,17 +384,24 @@ export class TerminalCompletionService extends Disposable implements ITerminalCo
 				return acc;
 			}, []);
 		const wordsBeforeCursor = _splitOnUnescapedSpace(cursorPrefix);
+=======
+		const wordsBeforeCursor = splitByUnescapedSpaces(cursorPrefix);
+>>>>>>> 2fd7f04b (Improve Safari compatibility and build configuration)
 		const isCommandPosition = wordsBeforeCursor.length <= 1 && !cursorPrefix.endsWith(' ');
 
 		// TODO: Leverage Fig's tokens array here?
 		// The last word (or argument). When the cursor is following a space it will be the empty
 		// string
+<<<<<<< HEAD
 		let lastWord = cursorPrefix.endsWith(' ') ? '' : (_splitOnUnescapedSpace(cursorPrefix).at(-1) ?? '');
+=======
+		let lastWord = cursorPrefix.endsWith(' ') ? '' : (wordsBeforeCursor.at(-1) ?? '');
+>>>>>>> 2fd7f04b (Improve Safari compatibility and build configuration)
 
 		// Ignore prefixes in the word that look like setting an environment variable
-		const matchEnvVarPrefix = lastWord.match(/^[a-zA-Z_]+=(?<rhs>.+)$/);
-		if (matchEnvVarPrefix?.groups?.rhs) {
-			lastWord = matchEnvVarPrefix.groups.rhs;
+		const matchEnvVarPrefix = lastWord.match(/^([a-zA-Z_]+)=(.+)$/);
+		if (matchEnvVarPrefix) {
+			lastWord = matchEnvVarPrefix[2];
 		}
 
 		// Get the nearest folder path from the prefix. This ignores everything after the `/` as
@@ -895,4 +903,26 @@ function createUriFromLocalPath(cwd: URI, absolutePath: string): URI {
 		return URI.file(absolutePath);
 	}
 	return cwd.with({ path: absolutePath });
+}
+
+/**
+ * Splits a string by spaces that are not preceded by a backslash (unescaped spaces).
+ * Safari-compatible alternative to regex lookbehind assertion.
+ */
+function splitByUnescapedSpaces(input: string): string[] {
+	const result: string[] = [];
+	let current = '';
+	for (let i = 0; i < input.length; i++) {
+		const ch = input[i];
+		if (ch === ' ' && (i === 0 || input[i - 1] !== '\\')) {
+			result.push(current);
+			current = '';
+		} else {
+			current += ch;
+		}
+	}
+	if (current !== '' || input.endsWith(' ')) {
+		result.push(current);
+	}
+	return result;
 }

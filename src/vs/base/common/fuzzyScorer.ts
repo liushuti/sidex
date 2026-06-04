@@ -1014,15 +1014,7 @@ function normalizeQuery(original: string): { pathNormalized: string; normalized:
 	// - whitespace: are used to separate queries
 	// - ellipsis: sometimes used to indicate any path segments
 	// - trailing hash: used by some language servers (e.g. rust-analyzer) as query modifiers
-	const normalized = pathNormalized
-		.replace(/[\*\u2026\s"]/g, '')
-		.replace(/#$/, (match, offset) => (offset > 0 ? '' : match));
-
-	return {
-		pathNormalized,
-		normalized,
-		normalizedLowercase: normalized.toLowerCase()
-	};
+		const normalized = pathNormalized.replace(/[\*…\s"]/g, "").replace(/#$/, "");
 }
 
 export function pieceToQuery(piece: IPreparedQueryPiece): IPreparedQuery;
