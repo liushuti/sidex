@@ -7,6 +7,9 @@ export default defineConfig({
   assetsInclude: ['**/*.wasm', '**/*.json', '**/*.tmLanguage.json'],
   publicDir: 'public',
   plugins: [nlsPlugin()],
+  esbuild: {
+    target: 'safari15',
+  },
   server: {
     port: 1420,
     strictPort: true,
@@ -21,7 +24,7 @@ export default defineConfig({
     },
   },
   build: {
-    target: ['es2022', 'chrome100'],
+    target: ['es2021', 'chrome100', 'safari15'],
     minify: 'esbuild',
     sourcemap: false,
     chunkSizeWarningLimit: 25000,
@@ -57,8 +60,25 @@ export default defineConfig({
     },
   },
   optimizeDeps: {
-    include: ['vscode-textmate', 'vscode-oniguruma'],
+    include: [
+      'vscode-textmate',
+      'vscode-oniguruma',
+      '@xterm/xterm',
+      '@xterm/addon-canvas',
+      '@xterm/addon-clipboard',
+      '@xterm/addon-fit',
+      '@xterm/addon-image',
+      '@xterm/addon-ligatures',
+      '@xterm/addon-progress',
+      '@xterm/addon-search',
+      '@xterm/addon-serialize',
+      '@xterm/addon-unicode11',
+      '@xterm/addon-webgl',
+    ],
     exclude: ['@tauri-apps/api'],
+    esbuildOptions: {
+      target: 'es2021',
+    },
   },
   worker: {
     format: 'es',
